@@ -1,37 +1,28 @@
 {
-  "name": "@game-hub/server",
+  "name": "game-hub",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "main": "src/index.js",
-  "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "prisma migrate deploy && node src/index.js",
-    "postinstall": "prisma generate",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy",
-    "db:seed": "node src/seed.js",
-    "test": "node --test --test-concurrency=1 \"test/*.test.js\""
+  "description": "Arcade-style Game Hub: React + Tailwind client, Express + Socket.io + Prisma/PostgreSQL server",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22"
   },
-  "dependencies": {
-    "@prisma/adapter-pg": "7.10.1",
-    "@prisma/client": "7.10.1",
-    "bcryptjs": "^3.0.2",
-    "compression": "^1.8.0",
-    "cors": "^2.8.5",
-    "express": "^5.1.0",
-    "express-rate-limit": "^8.0.0",
-    "helmet": "^8.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "morgan": "^1.10.0",
-    "prisma": "7.10.1",
-    "socket.io": "^4.8.1",
-    "zod": "^4.0.0"
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:deploy": "npm run db:deploy -w server",
+    "db:seed": "npm run db:seed -w server",
+    "test": "npm test -w server"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.3.0",
-    "pglite-prisma-adapter": "^0.7.2",
-    "socket.io-client": "^4.8.1"
+    "concurrently": "^9.1.0"
   }
 }
